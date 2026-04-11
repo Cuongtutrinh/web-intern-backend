@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: demo
+
+# Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3307/demo
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Swagger / OpenAPI Configuration
+  springdoc:
+    api-docs:
+      enabled: true
+      path: /v3/api-docs
+    swagger-ui:
+      enabled: true
+      path: /swagger-ui.html
+
+    logging:
+      level:
+        org:
+          springdoc: DEBUG
+          springframework:
+            web: DEBUG
+
+# OAuth2 Client Configuration
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+          facebook:
+            client-id: ${FACE_CLIENT_SECRET}
+            client-secret: ${FACE_CLIENT_SECRET}
+            scope:
+              - email
+              - public_profile
+    resourceserver:
+      jwt:
+        issuer-uri: http://localhost:8080
+
+# Mail Configuration
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${username_email}
+    password: ${Password_App}
+    properties:
+        mail:
+            smtp:
+                auth: true
+                starttls:
+                   enable: true
+                   required: true
+                connectiontimeout: 5000
+                timeout: 5000
+                writetimeout: 5000
+
+# File Upload Configuration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 2KB
+
+jwt:
+  signerKey: ${Key}
+
+# VietQR Configuration
+vietqr:
+  bank:
+    id: "970422"
+    name: MBBank
+  account:
+    number: "REMOVED"
+    name: TRINH TU CUONG
+
+# Cloudinary Configuration
+cloudinary:
+    cloud-name: ${Cloud_name}
+    api-key: ${CLoud_api_key}
+    api-secret: ${Cloud_SECRET}
