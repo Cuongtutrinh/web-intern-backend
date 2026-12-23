@@ -1,5 +1,6 @@
 package com.example.demo.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,6 +26,7 @@ public class User {
     @Column(nullable = false, unique = true)
     String username;
 
+    @JsonIgnore
     @Column(nullable = false)
     String password;
 

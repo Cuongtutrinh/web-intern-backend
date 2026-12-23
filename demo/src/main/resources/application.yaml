@@ -45,7 +45,7 @@ spring:
               - email
               - profile
           facebook:
-            client-id: ${FACE_CLIENT_SECRET}
+            client-id: ${FACE_CLIENT_ID}
             client-secret: ${FACE_CLIENT_SECRET}
             scope:
               - email
@@ -88,8 +88,17 @@ vietqr:
     id: "970422"
     name: MBBank
   account:
-    number: "REMOVED"
-    name: TRINH TU CUONG
+    number: ${VIETQR_ACCOUNT_NO:}
+    name: ${VIETQR_ACCOUNT_NAME:}
+
+# SePay webhook
+sepay:
+  webhook-key: ${SEPAY_WEBHOOK_KEY:}
+
+# Tài khoản admin khởi tạo lần đầu
+app:
+  admin:
+    password: ${ADMIN_PASSWORD:}
 
 # Cloudinary Configuration
 cloudinary:

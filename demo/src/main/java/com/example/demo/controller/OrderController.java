@@ -66,6 +66,17 @@ public class OrderController {
                 .build());
     }
 
+    @PutMapping("/{orderCode}/cancel")
+    public ResponseEntity<ApiResponse<OrderResponse>> cancelMyOrder(
+            @PathVariable String orderCode,
+            @RequestParam(required = false) String reason) {
+        return ResponseEntity.ok(ApiResponse.<OrderResponse>builder()
+                .code(0)
+                .message("Order cancelled")
+                .result(orderService.cancelMyOrder(orderCode, reason))
+                .build());
+    }
+
     // ADMIN endpoints
     @GetMapping("/admin/all")
     public ResponseEntity<ApiResponse<List<OrderResponse>>> getAllOrders() {

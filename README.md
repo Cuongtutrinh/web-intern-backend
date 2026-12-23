@@ -454,9 +454,13 @@ Password_App=
 Cloud_name=
 CLoud_api_key=
 Cloud_SECRET=
+VIETQR_ACCOUNT_NO=
+VIETQR_ACCOUNT_NAME=
+SEPAY_WEBHOOK_KEY=
+ADMIN_PASSWORD=
 ```
 
-VietQR hiện được cấu hình trong `application.yaml` với thông tin ngân hàng và tài khoản nhận tiền. Khi deploy production, không nên commit thông tin tài khoản hoặc secret trực tiếp vào repository.
+Tài khoản nhận tiền VietQR, khóa webhook SePay và mật khẩu admin khởi tạo đều đọc từ biến môi trường. Webhook từ chối request không có header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>`.
 
 ## Cài đặt
 

@@ -44,12 +44,6 @@ public class SecurityConfig {
             "/auth/oauth2/success",
             "/auth/forgot-password/**",
             "/api/oauth2/**",
-            "/api/products",
-            "/api/danhmucs",
-            "/api/products/**",
-            "/api/danhmucs/**",
-            "/api/products/getAllProducts",
-            "/api/danhmucs/getAllDanhmucs",
             "/login/**",
             "/oauth2/**"
     };
@@ -80,13 +74,12 @@ public class SecurityConfig {
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/danhmucs/createDanhmuc").hasRole(Role.ADMIN.name())
-                        .requestMatchers(HttpMethod.PUT, "/api/danhmucs/updateDanhmuc/**").hasRole(Role.ADMIN.name())
-                        .requestMatchers(HttpMethod.DELETE, "/api/danhmucs/deleteDanhmuc/**").hasRole(Role.ADMIN.name())
-
-                        .requestMatchers(HttpMethod.POST, "/api/products/createProduct").hasRole(Role.ADMIN.name())
-                        .requestMatchers(HttpMethod.PUT, "/api/products/updateProduct/**").hasRole(Role.ADMIN.name())
-                        .requestMatchers(HttpMethod.DELETE, "/api/products/deleteProduct/**").hasRole(Role.ADMIN.name())
+                        // Endpoint quản trị phải khai báo trước các rule công khai
+                        .requestMatchers("/api/products/admin/**", "/api/danhmucs/trash").hasRole(Role.ADMIN.name())
+                        .requestMatchers("/api/orders/admin/**").hasRole(Role.ADMIN.name())
+                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/products").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/danhmucs/**", "/api/danhmucs").permitAll()
+                        .requestMatchers("/api/products/**", "/api/danhmucs/**").hasRole(Role.ADMIN.name())
 
                         .requestMatchers("/api/chat/admin/**").hasAuthority("ROLE_ADMIN")
 
@@ -99,6 +92,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/notifications/**").authenticated()
                         .requestMatchers("/api/users/change-password").authenticated()
                         .requestMatchers("/api/users/myinfo").authenticated()
+                        .requestMatchers("/api/users/**", "/api/users").hasRole(Role.ADMIN.name())
 
                         .anyRequest().authenticated()
                 )

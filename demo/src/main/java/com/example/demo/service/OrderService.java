@@ -156,6 +156,26 @@ public class OrderService {
                 .collect(Collectors.toList());
     }
 
+    // Khách chỉ được hủy đơn của chính mình khi đơn còn chờ xác nhận
+    @Transactional
+    public OrderResponse cancelMyOrder(String orderCode, String cancelReason) {
+        Order order = orderRepository.findByOrderCode(orderCode)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        if (!order.getUser().getUsername().equals(username)) {
+            throw new RuntimeException("Unauthorized");
+        }
+        if (order.getStatus() != OrderStatus.PENDING) {
+            throw new RuntimeException("Only pending orders can be cancelled");
+        }
+
+        UpdateOrderStatusRequest request = new UpdateOrderStatusRequest();
+        request.setStatus(OrderStatus.CANCELLED);
+        request.setCancelReason(cancelReason);
+        return updateOrderStatus(orderCode, request);
+    }
+
     @Transactional
     public OrderResponse updateOrderStatus(String orderCode, UpdateOrderStatusRequest request) {
         Order order = orderRepository.findByOrderCode(orderCode)
