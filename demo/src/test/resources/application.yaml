@@ -1,0 +1,44 @@
+# Cấu hình riêng cho test: database H2 trong bộ nhớ, không cần MySQL hay khóa thật.
+spring:
+  datasource:
+    url: jdbc:h2:mem:shopapp;MODE=MySQL;NON_KEYWORDS=USER;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test
+            client-secret: test
+            scope: email,profile
+  mail:
+    host: localhost
+    port: 2525
+
+jwt:
+  signerKey: test-only-signer-key-that-is-at-least-sixty-four-characters-long-0123456789
+
+app:
+  admin:
+    password: test-admin-password
+
+sepay:
+  webhook-key: test-webhook-key
+
+vietqr:
+  bank:
+    id: "970422"
+    name: MBBank
+  account:
+    number: "0000000000"
+    name: TEST ACCOUNT
+
+cloudinary:
+  cloud-name: test
+  api-key: test
+  api-secret: test

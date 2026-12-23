@@ -3,6 +3,7 @@ package com.example.demo.configuration;
 import com.example.demo.entity.User;
 import com.example.demo.enums.Role;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.OAuth2LoginCodeService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,6 +22,7 @@ import java.util.Map;
 public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
     private final UserRepository userRepository;
+    private final OAuth2LoginCodeService loginCodeService;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
@@ -37,8 +39,8 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
                 .orElseGet(() -> createNewUser(email, name, provider));
 
         String redirectUrl = String.format(
-                "http://localhost:5500/demo-frontend/oauth2-callback.html?email=%s",
-                email
+                "http://localhost:5500/demo-frontend/oauth2-callback.html?code=%s",
+                loginCodeService.issue(user.getUsername())
         );
 
         getRedirectStrategy().sendRedirect(request, response, redirectUrl);

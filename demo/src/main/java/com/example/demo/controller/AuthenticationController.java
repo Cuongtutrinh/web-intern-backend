@@ -8,6 +8,7 @@ import com.example.demo.dto.response.IntrospectResponse;
 import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.service.AuthenticationService;
+import com.example.demo.service.OAuth2LoginCodeService;
 import com.nimbusds.jose.JOSEException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,8 @@ public class AuthenticationController {
 
     AuthenticationService authenticationService;
 
+    OAuth2LoginCodeService loginCodeService;
+
     @PostMapping("/token")
     ApiResponse<AuthenticationResponse> authenticated(@RequestBody AuthenticationRequest request){
        var result = authenticationService.authenticate(request);
@@ -44,8 +47,11 @@ public class AuthenticationController {
     }
 
     @GetMapping("/oauth2/success")
-    public ApiResponse<AuthenticationResponse> oauth2Success(@RequestParam String email) {
-        User user = userRepository.findByUsername(email)
+    public ApiResponse<AuthenticationResponse> oauth2Success(@RequestParam String code) {
+        String username = loginCodeService.consume(code)
+                .orElseThrow(() -> new RuntimeException("Invalid or expired login code"));
+
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         String token = authenticationService.generateTokenForOAuth2User(user);

@@ -179,7 +179,7 @@ Backend kiểm tra chữ ký token và thời gian hết hạn trước khi tr�
 
 ### OAuth2
 
-Backend hỗ trợ OAuth2 client cho Google và Facebook. Sau khi OAuth2 thành công, backend tạo JWT cho user và frontend xử lý tại `oauth2-callback.html`.
+Backend hỗ trợ OAuth2 client cho Google và Facebook. Sau khi OAuth2 thành công, backend chuyển hướng về `oauth2-callback.html` kèm mã dùng một lần có hạn 1 phút; frontend đổi mã này lấy JWT qua `GET /auth/oauth2/success?code=...`.
 
 ## Phân quyền
 
@@ -543,7 +543,9 @@ http://localhost:8080/v3/api-docs
 
 ## Kiểm thử
 
-Chạy test bằng Maven Wrapper:
+Test dùng database H2 trong bộ nhớ nên không cần MySQL. Phạm vi gồm đăng nhập và JWT, phân quyền các endpoint quản trị, tạo và hủy đơn hàng, mã đăng nhập OAuth2 và xác thực webhook SePay.
+
+Chạy test bằng Maven Wrapper (từ thư mục `demo`):
 
 ```bash
 ./mvnw test
